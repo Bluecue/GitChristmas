@@ -7,22 +7,24 @@
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #0f1115;
-        --card: #171a21;
-        --text: #e6e8ee;
-        --muted: #9aa2b2;
-        --border: #2a2f3a;
-        --accent: #6ea8fe;
+        --bg: #0c1712;
+        --card: #13241c;
+        --text: #f7f4ec;
+        --muted: #b3c2b8;
+        --border: #254234;
+        --accent: #e05a5a;
+        --gold: #e6c26e;
       }
 
       @media (prefers-color-scheme: light) {
         :root {
-          --bg: #f6f7f9;
+          --bg: #fbf8f3;
           --card: #ffffff;
-          --text: #16181d;
-          --muted: #5a6270;
-          --border: #dce0e7;
-          --accent: #1d5fd6;
+          --text: #1b2e24;
+          --muted: #566e60;
+          --border: #d9cfc1;
+          --accent: #b3262e;
+          --gold: #c9972c;
         }
       }
 
@@ -37,7 +39,10 @@
         place-items: center;
         padding: 2rem 1rem;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: var(--bg);
+        background:
+          radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 40%),
+          radial-gradient(circle at 80% 85%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 40%),
+          var(--bg);
         color: var(--text);
       }
 
@@ -49,6 +54,12 @@
       h1 {
         margin: 0 0 0.4rem;
         font-size: 1.6rem;
+        color: var(--text);
+      }
+
+      h1::before {
+        content: "❄ ";
+        color: var(--gold);
       }
 
       p.subtitle {
@@ -68,13 +79,16 @@
         color: inherit;
         background: var(--card);
         border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
         border-radius: 10px;
-        transition: border-color 0.15s ease, transform 0.15s ease;
+        transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
       }
 
       a.card:hover {
-        border-color: var(--accent);
+        border-color: var(--gold);
+        border-left-color: var(--gold);
         transform: translateY(-1px);
+        box-shadow: 0 6px 18px color-mix(in srgb, var(--gold) 18%, transparent);
       }
 
       .title {
@@ -91,7 +105,7 @@
   </head>
   <body>
     <main>
-      <h1>Pages Index</h1>
+      <h1>Merry Christmas BB</h1>
       <p class="subtitle">Select a menu below.</p>
 
       <nav class="links" aria-label="Hosted websites">
